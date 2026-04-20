@@ -7,7 +7,7 @@
 In order to use Sandcastle and the Sandcastle Help File Builder (SHFB) you will need the following tools:
 
 Required:
-* .NET Framework 4.7.2 or later (Needed to run the Sandcastle and SHFB tools)
+* .NET Framework 4.8 or later or .NET 9.0 or later (Needed to run the Sandcastle and SHFB tools)
 
 Optional:
 * HTML Help Workshop (Used for building Help 1 CHM files)
@@ -15,7 +15,7 @@ Optional:
 In order to build the source code you will need the following tools:
 
 Required:
-* Visual Studio 2022 or later (Used to build the C# projects for the tools)
+* Visual Studio 2022 or later (Used to build the C# projects for the tools).  If using Visual Studio 2022, ensure that the .NET 9.0 SDK is installed as the projects make use of C# 14 features.
 
 Optional:
 * Visual Studio extension development workload for your version of Visual Studio.  Required for VSPackage development.
@@ -55,14 +55,12 @@ your changed version.
 Before using the source code version, you will need to build the tools and the reflection data files.  To do
 this, open a command prompt, change into the root folder, and run the *MasterBuild.bat* script.  This will build
 the tools and place them in the *SHFB\Deploy* folder ready for use.  By default, the Release version is built.
-To build a debug version, pass in the command line parameter *Debug*.  As noted above, the script will generate reflection data for the latest version of the `.NETFramework` platform based on the versions available on your system.  The reflection data files will be placed in the *.\Deploy\Data\\.NETFramework* folder.  To build reflection data for other platforms such as `.NETCore`, `.NETPortable`, `.NETMicroFramework`, `Silverlight`, `WindowsPhone`, and `WindowsPhoneApp`, see the *Reflection Data Manager* topic in the Sandcastle Tools help file.
-
-As an alternative, you can copy the reflection data folders from the installed release version of the Sandcastle Help File Builder or extract them from the related NuGet packages and copy them to the locations noted above.
+To build a debug version, pass in the command line parameter *Debug*.  As noted above, the script will generate reflection data for the latest version of the `.NETFramework` and `.NET` platforms based on the versions available on your system.  The reflection data files will be placed in the *.\Deploy\Data\\.NETFramework* folder.  If a copy of the help file builder is installed, the reflection data will be copied from it which is faster than building the data sets.
 
 ## Building and Debugging the Projects
-To build the projects, open the solution file (_\*.sln_) found in the *SHFB\Source\\* folder and build it.  Solution files for the individual projects can be found in each of the subfolders in the event you want to work on just one of the tools.  You can also run the *MasterBuild.bat* script from a command prompt to build the project as noted above.
+To build the projects, open the solution file (_\*.sln_) found in the *SHFB\Source\\* folder and build it.  You can also run the *MasterBuild.bat* script from a command prompt to build the project as noted above.
 
-In order to debug the VSPackage project (*VSIX_2017.sln* or *VSIX_2022.sln*):
+In order to debug the VSPackage project (*SandcastleBuilderPackage.slnx*):
 
 * Set the *SandcastleBuilderPackage* project as the default project and then open its project properties.
 * Go to the **Debug** category.
@@ -72,3 +70,5 @@ that folder (i.e. *C:\Program Files\Microsoft Visual Studio\2022\Community\Commo
 * For the **Command line arguments** option, enter the value `/rootsuffix Exp`.
 * When you run the project, it should start a new instance of Visual Studio using the experimental instance
 settings.
+
+To debug any of the projects using the copy from the repo's deployment folder, edit your system environment variables and set `SHFBROOT` to the *SHFB\Deploy* folder in your copy of the repo.
